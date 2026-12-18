@@ -1,0 +1,145 @@
+/* kuromi.css — มินิมอลคุโรมิ: ดำ ม่วง ชมพู (โหลดหลัง effects.css) */
+:root{
+  --color-main:#120E1A;--color-main-soft:#1B1526;--color-secondary:#0A0710;--color-secondary-dark:#000;
+  --color-accent:#FF7EB6;--color-accent-strong:#B28DFF;--text-dark:#F1E9FF;--text-light:#F1E9FF;
+  --grad:linear-gradient(135deg,#B28DFF,#FF7EB6);--shadow:0 10px 30px rgba(0,0,0,.5);
+  --line:1px solid rgba(178,141,255,.25);
+}
+body{background-image:radial-gradient(rgba(178,141,255,.16) 1.2px,transparent 1.2px);
+  background-size:28px 28px}
+body::before{content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;z-index:1;
+  background:radial-gradient(60px circle at var(--mx,50%) var(--my,30%),rgba(255,126,182,.13),transparent 65%)}
+::selection{background:var(--color-accent);color:#000}
+html{scrollbar-color:var(--color-accent) #000}
+
+/* หัวเว็บ */
+.site-header{background:rgba(0,0,0,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--color-accent);box-shadow:0 0 18px rgba(255,126,182,.25)}
+.logo{color:#fff}.logo span{color:var(--color-accent)}
+.nav-links a.active{background:rgba(255,126,182,.18);box-shadow:inset 0 -3px 0 var(--color-accent)}
+
+/* หน้าแรก + ฮู้ดหูคุโรมิ */
+.hero::before{background:#B28DFF}.hero::after{background:#FF7EB6;opacity:.35}
+.cover{background:var(--color-main-soft);border:var(--line)}
+.cover-photo{overflow:visible;background:none;border:0;margin-top:34px}
+.cover-photo img{border-radius:999px 999px 28px 28px;border:5px solid #000;box-shadow:0 0 0 2px var(--color-accent),0 0 32px rgba(255,126,182,.45)}
+.cover-photo::before,.cover-photo::after{content:"";position:absolute;top:-34px;width:34%;height:38%;z-index:-1;
+  background:#000;border:0;clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 0 6px #FF7EB6)}
+.cover-photo::before{left:6%;transform:rotate(-14deg)}
+.cover-photo::after{right:6%;transform:rotate(14deg)}
+.cover-photo .v-pill{background:#000;color:var(--color-accent);border:1px solid var(--color-accent)}
+.eyebrow{color:var(--color-accent)}
+.cover-right h1{background:linear-gradient(90deg,#fff,#FF7EB6,#B28DFF,#fff);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.role{color:#CDBBF5}
+.cover-info{background:#000;border:var(--line);border-top:0}
+.tag{background:var(--grad);color:#000}
+
+/* ปุ่ม */
+.btn-primary{background:var(--grad);color:#000;font-weight:600}
+.btn-primary:hover{background:#fff;color:#000;box-shadow:0 0 22px rgba(255,126,182,.7)}
+.btn-outline{border-color:var(--color-accent-strong);color:var(--text-light)}
+.btn-outline:hover{background:var(--color-accent-strong);color:#000;box-shadow:0 0 18px rgba(178,141,255,.6)}
+
+/* ส่วนต่างๆ */
+.section-tint{background:#0C0912;border-block:var(--line)}
+.section-title{background:linear-gradient(90deg,#fff,#FF7EB6 60%,#B28DFF);-webkit-background-clip:text;background-clip:text}
+.section-title small{background:var(--grad);color:#000;-webkit-text-fill-color:#000;font-weight:600}
+.paper,.toc-list{background:var(--color-main-soft);border:var(--line);color:var(--text-dark)}
+.paper::before{color:#000}
+.num{border-color:#000;color:#000;box-shadow:0 0 12px rgba(255,126,182,.5)}
+.toc-list li:hover{color:var(--color-accent)}
+.skill-percent{color:var(--color-accent)}
+.skill-bar{background:#2B2240}
+.js .skill-bar span{background:linear-gradient(90deg,#B28DFF,#FF7EB6);box-shadow:0 0 10px rgba(255,126,182,.6)}
+
+/* การ์ดผลงาน */
+.card{background:var(--color-main-soft);border:var(--line);border-bottom:4px solid var(--color-accent)}
+.card:hover{box-shadow:0 0 0 1px var(--color-accent),0 18px 40px rgba(255,126,182,.28)}
+.card-img{background:#0E0A15}
+.card-body h3,.detail-info h1{color:#fff}
+.card-body h3::after{content:" ☠"}
+.card-body p{color:#CDBBF5}
+.detail-img{background:var(--color-main-soft);border:var(--line)}
+.detail-info p{color:#CDBBF5}
+
+/* ฟุตเตอร์ */
+.site-footer{background:#000;border-top:1px solid var(--color-accent)}
+.social-link{border:var(--line)}
+.social .social-link:hover{background:var(--color-accent);color:#000}
+
+/* ลูกเล่นอื่นๆ */
+.scroll-progress{background:linear-gradient(90deg,#B28DFF,#FF7EB6);box-shadow:0 0 10px #FF7EB6}
+.to-top{color:#000}.toast{background:#000;border:1px solid var(--color-accent)}
+.cursor-dot{background:var(--color-accent)}
+.cursor-ring{border-color:var(--color-accent)}
+.cursor-ring.hover{background:rgba(255,126,182,.25)}
+
+.marquee{overflow:hidden;background:#000;border-block:1px solid var(--color-accent);padding:10px 0;white-space:nowrap;position:relative;z-index:2}
+.marquee div{display:inline-block;animation:slide 22s linear infinite;font-family:'Kanit',sans-serif;letter-spacing:3px;color:var(--color-accent)}
+.marquee:hover div{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+.k-loader{position:fixed;inset:0;z-index:10000;background:#000;display:grid;place-content:center;text-align:center;
+  color:var(--color-accent);font-family:'Kanit',sans-serif;transition:opacity .6s,visibility .6s}
+.k-loader b{display:block;font-size:4rem;animation:beat 1s ease-in-out infinite;text-shadow:0 0 24px #FF7EB6}
+.k-loader.hide{opacity:0;visibility:hidden}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none!important}}
+
+/* ===== โทนสว่าง ===== */
+[data-theme="light"]{
+  --color-main:#F6EEFF;--color-main-soft:#FFFFFF;--color-accent:#E0388A;--color-accent-strong:#7B4FD6;
+  --text-dark:#2A1B3D;--shadow:0 10px 26px rgba(123,79,214,.18);--line:1px solid rgba(123,79,214,.22);
+  --grad:linear-gradient(135deg,#9B6BFF,#FF6FAE);
+}
+[data-theme="light"] body{background-image:radial-gradient(rgba(123,79,214,.16) 1.2px,transparent 1.2px)}
+[data-theme="light"] body::before{background:radial-gradient(480px circle at var(--mx,50%) var(--my,30%),rgba(255,111,174,.16),transparent 65%)}
+[data-theme="light"] .section-tint{background:#EBDDFF}
+[data-theme="light"] .card-img{background:#F3EAFF}
+[data-theme="light"] .card-body h3,[data-theme="light"] .detail-info h1{color:#2A1B3D}
+[data-theme="light"] .card-body p,[data-theme="light"] .detail-info p,[data-theme="light"] .role{color:#5B4A7A}
+[data-theme="light"] .section-title,[data-theme="light"] .cover-right h1{background-image:linear-gradient(90deg,#2A1B3D,#E0388A 60%,#7B4FD6);background-size:100% 100%;animation:none}
+[data-theme="light"] .btn-outline{color:var(--text-dark)}
+[data-theme="light"] .skill-bar{background:#E4D8FA}
+[data-theme="light"] .skill-percent{color:#B3226E}
+[data-theme="light"] .num,[data-theme="light"] .btn-primary,[data-theme="light"] .tag{color:#fff}
+[data-theme="light"] .btn-primary:hover{background:#2A1B3D;color:#fff}
+[data-theme="light"] .cover-photo img{border-color:#fff}
+[data-theme="light"] .cover-photo::before,[data-theme="light"] .cover-photo::after{background:#2A1B3D}
+
+/* ปุ่มสลับโทน */
+.theme-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--color-accent);background:rgba(255,255,255,.06);
+  color:#F1E9FF;font-size:1.15rem;cursor:pointer;display:grid;place-items:center;transition:transform .4s,box-shadow .3s,background .3s}
+.theme-btn:hover{transform:rotate(25deg) scale(1.1);box-shadow:0 0 16px rgba(255,126,182,.6);background:var(--color-accent);color:#000}
+.has-cursor .theme-btn{cursor:none}
+.theme-btn:focus-visible,.k-form :is(input,textarea,button):focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
+html.k-fade *{transition:background-color .5s,color .5s,border-color .5s!important}
+
+/* กล่องส่งข้อความ */
+.k-form{position:relative;max-width:640px;margin:26px auto 0;padding:28px;text-align:left;border-radius:28px;
+  background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,126,182,.4);
+  box-shadow:0 0 40px rgba(178,141,255,.18);display:grid;gap:14px;color:#F1E9FF}
+.k-form::before{content:"☠";position:absolute;top:-20px;left:50%;translate:-50% 0;width:42px;height:42px;display:grid;place-items:center;
+  border-radius:50%;background:#000;border:1px solid var(--color-accent);color:var(--color-accent);box-shadow:0 0 16px rgba(255,126,182,.5)}
+.k-form h3{font-family:'Kanit',sans-serif;text-align:center;font-weight:500;margin-top:8px;color:#fff}
+.k-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.k-field{position:relative;display:block}
+.k-field input,.k-field textarea{width:100%;padding:20px 16px 8px;border-radius:16px;border:1px solid rgba(178,141,255,.35);
+  background:rgba(255,255,255,.07);color:#fff;font:inherit;resize:vertical;transition:border-color .3s,box-shadow .3s}
+.k-field textarea{min-height:130px}
+.k-field span{position:absolute;left:16px;top:14px;color:#CDBBF5;font-size:.95rem;pointer-events:none;transition:.25s}
+.k-field input:focus+span,.k-field input:not(:placeholder-shown)+span,
+.k-field textarea:focus+span,.k-field textarea:not(:placeholder-shown)+span{top:4px;font-size:.72rem;color:var(--color-accent)}
+.k-field input:focus,.k-field textarea:focus{outline:none;border-color:var(--color-accent);box-shadow:0 0 0 3px rgba(255,126,182,.22),0 0 18px rgba(255,126,182,.3)}
+.k-count{position:absolute;right:14px;bottom:8px;font-size:.72rem;color:#CDBBF5;pointer-events:none}
+.k-send{justify-self:center;display:inline-flex;gap:8px;align-items:center;padding:12px 34px;border:0;border-radius:50px;cursor:pointer;
+  background:var(--grad);color:#000;font:600 1rem 'Kanit',sans-serif;transition:transform .3s,box-shadow .3s}
+.k-send:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 24px rgba(255,126,182,.7)}
+.k-send:disabled{opacity:.6;cursor:wait}
+.has-cursor .k-send{cursor:none}
+.k-hp{position:absolute;left:-9999px}
+.k-status{text-align:center;min-height:1.4em;color:var(--color-accent)}
+@media(max-width:600px){.k-row{grid-template-columns:1fr}.k-form{padding:24px 18px}}

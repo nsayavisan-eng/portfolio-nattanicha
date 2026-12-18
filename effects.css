@@ -1,0 +1,129 @@
+/* effects.css — อัปเกรดหน้าตา + ลูกเล่น (ลิงก์ต่อจาก style.css) */
+
+::selection { background: var(--color-accent); color: var(--color-secondary-dark); }
+html { scrollbar-color: var(--color-accent-strong) var(--color-main); }
+body {
+  background-image: radial-gradient(rgba(123, 92, 214, .14) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+
+/* แถบความคืบหน้าการเลื่อน */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 100;
+  background: linear-gradient(90deg, #FF9ECF, var(--color-accent), var(--color-secondary));
+  transform: scaleX(0); transform-origin: left;
+}
+
+/* เมนู: ไฮไลต์ + ปุ่มแฮมเบอร์เกอร์ */
+.nav-links a.active { background: rgba(197, 163, 255, .25); box-shadow: inset 0 -3px 0 var(--color-accent); }
+.menu-btn { display: none; flex-direction: column; gap: 5px; padding: 8px; background: none; border: 0; cursor: pointer; }
+.menu-btn span { width: 24px; height: 3px; border-radius: 3px; background: var(--text-light); transition: .3s; }
+.nav-open .menu-btn span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.nav-open .menu-btn span:nth-child(2) { opacity: 0; }
+.nav-open .menu-btn span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* หน้าแรก: ก้อนสีฟุ้ง + ดาวระยิบ + ข้อความพิมพ์ */
+.hero { position: relative; overflow: hidden; }
+.hero .container { position: relative; z-index: 1; }
+.hero::before, .hero::after {
+  content: ""; position: absolute; border-radius: 50%; filter: blur(40px); opacity: .55;
+  animation: blob 9s ease-in-out infinite alternate;
+}
+.hero::before { width: 320px; height: 320px; background: #FFC9E6; top: -80px; left: -80px; }
+.hero::after { width: 380px; height: 380px; background: var(--color-accent); right: -100px; bottom: -120px; animation-delay: -4s; }
+@keyframes blob { to { transform: translate(40px, 30px) scale(1.15); } }
+.deco { position: absolute; pointer-events: none; opacity: .7; animation: twinkle 4s ease-in-out infinite; }
+@keyframes twinkle { 50% { transform: scale(1.5) rotate(25deg); opacity: .2; } }
+#typed::after {
+  content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 3px;
+  background: var(--color-accent-strong); vertical-align: -.15em; animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* กระดาษ "เกี่ยวกับฉัน" มีหัวใจเต้น */
+.paper { position: relative; }
+.paper::before {
+  content: "♡"; position: absolute; top: -18px; right: 28px; width: 40px; height: 40px;
+  display: grid; place-items: center; border-radius: 50%; background: var(--grad); color: #fff;
+  font-size: 1.2rem; box-shadow: var(--shadow); animation: beat 1.6s ease-in-out infinite;
+}
+@keyframes beat { 50% { transform: scale(1.18); } }
+
+/* โผล่ตอนเลื่อน */
+.js .reveal {
+  opacity: 0; translate: 0 28px;
+  transition: opacity .7s ease, translate .7s cubic-bezier(.22, 1, .36, 1); transition-delay: var(--d, 0s);
+}
+.js .reveal.in { opacity: 1; translate: 0 0; }
+
+/* แถบทักษะ: เต็มเมื่อเลื่อนมาถึง */
+.js .skill-bar span {
+  width: 0; animation: none; transition: width 1.3s cubic-bezier(.22, 1, .36, 1) .2s;
+  background: linear-gradient(90deg, #1e3a8a, #b794f4, #FF9ECF);
+}
+.js .toc-list.in .skill-bar span { width: var(--level); }
+
+/* การ์ดผลงาน */
+.has-cursor .card { transition: transform .12s ease-out, box-shadow .35s; }
+.card-body h3::after { content: " ♡"; color: var(--color-accent-strong); opacity: 0; transition: opacity .3s; }
+.card:hover .card-body h3::after { opacity: 1; }
+
+/* ฟุตเตอร์ / ติดต่อ */
+.site-footer { padding: 48px 0 22px; }
+.footer-top { text-align: center; margin-bottom: 24px; }
+.footer-title { font-size: 2rem; color: #fff; }
+.footer-sub { color: var(--color-accent); }
+.footer-flex { border-top: 1px solid rgba(255, 255, 255, .15); padding-top: 20px; }
+.social { flex-wrap: wrap; }
+.social-link {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 50px;
+  background: rgba(255, 255, 255, .08); transition: background .3s, color .3s;
+}
+.social .social-link:hover { background: var(--color-accent); color: var(--color-secondary-dark); }
+.social-text { cursor: copy; }
+
+/* ปุ่มกลับขึ้นบน + ข้อความแจ้งเตือน */
+.to-top {
+  position: fixed; right: 20px; bottom: 20px; width: 46px; height: 46px; border: 0; border-radius: 50%;
+  background: var(--grad); color: #fff; font-size: 1.3rem; cursor: pointer; box-shadow: var(--shadow);
+  z-index: 50; opacity: 0; translate: 0 20px; pointer-events: none; transition: .3s;
+}
+.to-top.show { opacity: 1; translate: 0 0; pointer-events: auto; }
+.to-top:hover { scale: 1.12; }
+.toast {
+  position: fixed; left: 50%; bottom: 30px; translate: -50% 20px; opacity: 0; z-index: 200;
+  background: var(--color-secondary); color: #fff; padding: 10px 22px; border-radius: 50px;
+  box-shadow: var(--shadow); font-family: 'Kanit', sans-serif; transition: .4s;
+}
+.toast.show { opacity: 1; translate: -50% 0; }
+
+/* เคอร์เซอร์น่ารัก + ประกาย */
+.has-cursor, .has-cursor a, .has-cursor button, .has-cursor .card, .has-cursor .social-text { cursor: none; }
+.cursor-dot, .cursor-ring { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9999; border-radius: 50%; }
+.cursor-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: var(--color-accent-strong); }
+.cursor-ring {
+  width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 2px solid var(--color-accent-strong);
+  transition: scale .25s, background .25s, opacity .3s;
+}
+.cursor-ring.hover { scale: 1.7; background: rgba(197, 163, 255, .3); }
+.cursor-ring.down { scale: .7; }
+.spark, .burst { position: fixed; pointer-events: none; z-index: 9998; translate: -50% -50%; line-height: 1; }
+.spark { animation: spark .9s ease-out forwards; }
+.burst { animation: burst .8s ease-out forwards; }
+@keyframes spark { to { transform: translate(var(--dx), 40px) rotate(120deg) scale(.2); opacity: 0; } }
+@keyframes burst { to { transform: translate(var(--dx), var(--dy)) rotate(180deg) scale(.3); opacity: 0; } }
+
+/* มือถือ */
+@media (max-width: 768px) {
+  .nav { flex-direction: row; flex-wrap: wrap; }
+  .menu-btn { display: flex; }
+  .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; text-align: center; padding: 8px 0; }
+  .nav-open .nav-links { display: flex; }
+}
+
+/* คนที่ปิดแอนิเมชันในเครื่อง */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; translate: none; }
+  .js .skill-bar span { width: var(--level); }
+}
